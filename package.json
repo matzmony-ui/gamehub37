@@ -1,0 +1,14 @@
+{
+  "name": "daily-games-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Duel — daily puzzle games with friends",
+  "scripts": {
+    "postinstall": "node setup.js",
+    "setup":       "node setup.js",
+    "dev":         "node dev.js",
+    "dev:fresh":   "node dev.js --fresh",
+    "start":       "node -e \"const {execSync}=require('child_process');execSync('npm run start',{cwd:require('path').join(__dirname,'server'),stdio:'inherit'});\""
+  }
+}
+

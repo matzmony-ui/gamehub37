@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================================================
+ * Design system — iteration 17 premium polish pass
+ * =================================================================
+ *
+ * Design tokens are Tailwind colors + the project-specific extensions
+ * defined in tailwind.config.js. This file adds:
+ *   - A layered page background (three radial glows, one fixed)
+ *   - Base typography tuning
+ *   - Component primitives (.btn*, .card*, .input*, .chip)
+ *
+ * All changes are system-level. Individual game players don't need to
+ * be touched because they use these primitives.
+ */
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+  body,
+  #root {
+    min-height: 100vh;
+  }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: #0b1220;
+    /* Layered gradient body background. Three stacked radial highlights
+       keep the page from ever looking flat, while the slate base reads
+       as near-white so content contrast stays strong. */
+    background:
+      radial-gradient(1000px 500px at 100% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(168, 85, 247, 0.10), transparent 60%),
+      radial-gradient(800px 450px at 50% 100%, rgba(59, 130, 246, 0.08), transparent 65%),
+      #f8fafc;
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Default font features for a cleaner, more refined numeric look */
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+  :focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+  /* Tighter tracking on headings for a "display" feel */
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+  h1 { font-weight: 800; }
+  h2 { font-weight: 700; }
+
+  /* Tabular figures for all numeric displays by default */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Slim scrollbar — desktop only */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.25);
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.4);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+}
+
+@layer components {
+  /* ============================================================
+   * Buttons
+   * Base token: .btn — size, spacing, motion, disabled state.
+   * Variants layer on top: .btn-accent, .btn-primary, .btn-secondary, .btn-ghost.
+   * ============================================================ */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5
+           text-sm font-semibold tracking-tight
+           transition-all duration-200 ease-out
+           disabled:cursor-not-allowed disabled:opacity-50
+           active:scale-[0.97];
+  }
+
+  /* Primary = the most prominent CTA. Gradient background with a shadow
+     tinted by the primary color so the button looks "lifted off" the page. */
+  .btn-accent {
+    @apply btn text-white
+           bg-gradient-to-br from-violet-600 to-indigo-600
+           shadow-[0_8px_20px_-6px_rgba(79,70,229,0.45)]
+           hover:shadow-[0_12px_28px_-6px_rgba(79,70,229,0.55)]
+           hover:brightness-110 hover:-translate-y-px;
+  }
+
+  /* Alternate primary — solid ink for when a gradient would clash.
+     Kept for backwards compat with places already using .btn-primary. */
+  .btn-primary {
+    @apply btn bg-ink text-white shadow-soft
+           hover:bg-ink-soft hover:shadow-lift hover:-translate-y-px;
+  }
+
+  /* Secondary = outlined, neutral. Used alongside accent buttons for
+     destructive/cancel/alternate actions. */
+  .btn-secondary {
+    @apply btn bg-white text-ink ring-1 ring-slate-200 shadow-soft
+           hover:bg-slate-50 hover:ring-slate-300 hover:-translate-y-px;
+  }
+
+  /* Ghost = no background until hover. For tertiary actions in dense
+     layouts (back links, toggles). */
+  .btn-ghost {
+    @apply btn text-slate-700 hover:bg-slate-100 hover:text-ink;
+  }
+
+  /* Success = for confirming positive actions (rare). */
+  .btn-success {
+    @apply btn bg-success-600 text-white shadow-soft
+           hover:bg-success-700 hover:-translate-y-px;
+  }
+
+  /* ============================================================
+   * Cards
+   * Use .card for static containers, .card-hover for clickable ones.
+   * Radius stepped up to 3xl for a more modern, premium feel.
+   * ============================================================ */
+
+  .card {
+    @apply rounded-3xl bg-white p-6 ring-1 ring-slate-100 shadow-soft;
+  }
+
+  /* Interactive card: lifts slightly on hover. Use for tappable tiles. */
+  .card-hover {
+    @apply card transition-all duration-200
+           hover:-translate-y-1 hover:shadow-lift hover:ring-slate-200;
+  }
+
+  /* ============================================================
+   * Inputs
+   * Iteration 17: moved from grey filled fields to white + subtle ring.
+   * Focus state grows a violet glow ring for clear interactive feedback.
+   * ============================================================ */
+
+  .input {
+    @apply w-full rounded-xl border-0 bg-white px-4 py-3 text-sm
+           ring-1 ring-slate-200 placeholder:text-slate-400
+           transition duration-200
+           focus:outline-none focus:ring-2 focus:ring-violet-400
+           focus:shadow-[0_0_0_4px_rgba(139,92,246,0.12)];
+  }
+
+  .input-lg {
+    @apply input px-5 py-4 text-lg text-center;
+  }
+
+  /* ============================================================
+   * Chips & misc
+   * ============================================================ */
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full
+           bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700;
+  }
+
+  /* Containers — stable spacing system across pages */
+  .container-app {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6;
+  }
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+
+  /* Section spacing — vertical rhythm for top-level page sections. */
+  .section {
+    @apply py-6 sm:py-10;
+  }
+  /* `stack-y` gives a flex-like gap but works on any non-flex container. */
+  .stack-y > * + * {
+    margin-top: 1.5rem;
+  }
+
+  /* Skeleton placeholder — kept, with slightly softer contrast */
+  .skel {
+    background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%);
+    background-size: 200% 100%;
+    @apply rounded-2xl animate-shimmer;
+  }
+
+  /* Display headline utility — for big marketing-style headings. */
+  .display {
+    @apply font-black tracking-tight leading-[1.05];
+  }
+}
