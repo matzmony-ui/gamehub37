@@ -154,13 +154,15 @@ export default function GameSelector({ value, onChange }) {
                 <div className="absolute inset-0 flex flex-col">
                   <div className="relative flex-1 flex items-center justify-center overflow-hidden p-2">
                     {hasArt ? (
-                      <img
-                        src={`/games/${g.id}.png`}
-                        alt=""
-                        loading="lazy"
-                        className="h-full w-full object-contain"
-                        style={{ filter: "drop-shadow(0 2px 8px rgba(139,92,246,0.4))" }}
-                      />
+                      <div className="flex h-[85%] w-[85%] items-center justify-center rounded-2xl bg-white/[0.08] p-3 ring-1 ring-white/10">
+                        <img
+                          src={`/games/${g.id}.png`}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                          style={{ filter: "drop-shadow(0 2px 8px rgba(139,92,246,0.4))" }}
+                        />
+                      </div>
                     ) : (
                       // Fallback: emoji icon, scaled up dramatically
                       <span className="text-7xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">

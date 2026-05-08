@@ -7,6 +7,7 @@ import { getGameIcon } from "../games/index.js";
 import Avatar from "../components/ui/Avatar.jsx";
 import ProgressionCard from "../components/ProgressionCard.jsx";
 import { toast } from "../components/ui/Toast.jsx";
+import BackButton from "../components/BackButton.jsx";
 
 export default function GroupDashboard() {
   const { groupId } = useParams();
@@ -98,6 +99,9 @@ export default function GroupDashboard() {
       </div>
 
       <div className="relative mx-auto max-w-5xl px-4 pt-5 pb-8 animate-fade-in space-y-5">
+        <div>
+          <BackButton to="/" label="Lobby" />
+        </div>
 
         {/* Hero */}
         <div className="rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-600 px-6 py-7 shadow-[0_8px_32px_-8px_rgba(79,70,229,0.45)]">

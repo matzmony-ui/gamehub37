@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { api } from "../lib/api.js";
 import { useSession } from "../lib/session.js";
 import { toast } from "../components/ui/Toast.jsx";
+import BackButton from "../components/BackButton.jsx";
 
 export default function JoinGroup() {
   const navigate = useNavigate();
@@ -52,23 +53,7 @@ export default function JoinGroup() {
       </div>
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-sm flex-col px-5 py-6 animate-fade-in">
-        {/* Back to Hub */}
-        <Link
-          to="/"
-          className="flex w-fit items-center gap-1.5 text-sm font-bold text-white/70 transition-colors hover:text-white"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          >
-            <path d="M19 12H5 M12 19l-7-7 7-7" />
-          </svg>
-          Back to Hub
-        </Link>
+        <BackButton to="/" label="Lobby" />
 
         {/* Centered card */}
         <div className="flex flex-1 items-center justify-center">

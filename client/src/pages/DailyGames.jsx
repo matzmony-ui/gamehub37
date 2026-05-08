@@ -96,9 +96,12 @@ export default function DailyGames() {
 
   function nextUnplayed() {
     if (!daily) return;
-    const next = daily.games.findIndex((x, i) => i !== activeIdx && !x.submitted);
-    if (next !== -1) moveTo(next);
-    else setLastResult(null);
+    const n = daily.games.length;
+    for (let offset = 1; offset < n; offset++) {
+      const i = (activeIdx + offset) % n;
+      if (!daily.games[i].submitted) { moveTo(i); return; }
+    }
+    setLastResult(null);
   }
 
   if (err) {

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../lib/api.js";
 import { useSession } from "../lib/session.js";
 import { toast } from "../components/ui/Toast.jsx";
+import BackButton from "../components/BackButton.jsx";
 
 const COLOR_GRADIENTS = {
   rose:    "from-rose-500 to-pink-700",
@@ -166,6 +167,9 @@ export default function Alliances() {
       </div>
 
       <div className="relative mx-auto max-w-lg px-4 pt-5 pb-8 animate-fade-in">
+        <div className="mb-4">
+          <BackButton to={`/group/${groupId}`} label={group?.name || "Group"} />
+        </div>
         {/* Tab bar */}
         <div className="mb-6 flex gap-2">
           <Link
@@ -236,25 +240,10 @@ export default function Alliances() {
 
         {/* Discover / All Alliances */}
         <section>
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4">
             <h2 className="text-xl font-extrabold">
               {myAlliance ? "All Alliances" : "Discover Alliances"}
             </h2>
-            <button className="flex items-center gap-1.5 text-sm font-semibold text-white/50 transition-colors hover:text-white">
-              Filter
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              >
-                <line x1="4" y1="6" x2="20" y2="6" />
-                <line x1="8" y1="12" x2="16" y2="12" />
-                <line x1="11" y1="18" x2="13" y2="18" />
-              </svg>
-            </button>
           </div>
 
           {enrichedAlliances.length === 0 ? (

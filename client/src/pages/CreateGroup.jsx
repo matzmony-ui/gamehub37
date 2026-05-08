@@ -4,6 +4,7 @@ import { api } from "../lib/api.js";
 import { useSession } from "../lib/session.js";
 import GameSelector, { MIN_GAMES } from "../components/GameSelector.jsx";
 import { toast } from "../components/ui/Toast.jsx";
+import BackButton from "../components/BackButton.jsx";
 
 const CRESTS = [
   { id: "flame", icon: "🔥" },
@@ -88,6 +89,9 @@ export default function CreateGroup() {
       {/* -------- NAME STEP -------- */}
       {!created && step === "name" && (
         <div className="relative mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center px-5 py-12 animate-fade-in">
+          <div className="absolute left-5 top-5">
+            <BackButton to="/" label="Lobby" />
+          </div>
           <h1 className="text-4xl font-black tracking-tight text-white drop-shadow-lg">Form Party</h1>
           <p className="mt-2 text-white/55">Give your squad a legendary name.</p>
 
@@ -136,13 +140,6 @@ export default function CreateGroup() {
             </svg>
           </button>
 
-          <button
-            type="button"
-            onClick={() => navigate("/")}
-            className="mt-3 text-sm font-semibold text-white/45 transition-colors hover:text-white/80"
-          >
-            Cancel
-          </button>
         </div>
       )}
 
